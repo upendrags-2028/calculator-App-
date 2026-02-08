@@ -1,0 +1,69 @@
+package com.example.calculatorapp
+
+import android.os.Bundle
+import android.widget.Button
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var tvResult: TextView
+
+    private var firstNumber = ""
+    private var secondNumber = ""
+    private var operator = ""
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        tvResult = findViewById(R.id.tvResult)
+
+        val numbers = listOf(
+            R.id.b0, R.id.b1, R.id.b2, R.id.b3, R.id.b4,
+            R.id.b5, R.id.b6, R.id.b7, R.id.b8, R.id.b9
+        )
+
+        for (id in numbers) {
+            findViewById<Button>(id).setOnClickListener {
+                val value = (it as Button).text.toString()
+
+                if (operator.isEmpty()) {
+                    firstNumber += value
+                    tvResult.text = firstNumber
+                } else {
+                    secondNumber += value
+                    tvResult.text = secondNumber
+                }
+            }
+        }
+
+        findViewById<Button>(R.id.bAdd).setOnClickListener { operator = "+" }
+        findViewById<Button>(R.id.bSub).setOnClickListener { operator = "-" }
+        findViewById<Button>(R.id.bMul).setOnClickListener { operator = "*" }
+        findViewById<Button>(R.id.bDiv).setOnClickListener { operator = "/" }
+
+        findViewById<Button>(R.id.bC).setOnClickListener {
+            firstNumber = ""
+            secondNumber = ""
+            operator = ""
+            tvResult.text = "0"
+        }
+
+        findViewById<Button>(R.id.bEq).setOnClickListener {
+            val result = when (operator) {
+                "+" -> firstNumber.toDouble() + secondNumber.toDouble()
+                "-" -> firstNumber.toDouble() - secondNumber.toDouble()
+                "*" -> firstNumber.toDouble() * secondNumber.toDouble()
+                "/" -> firstNumber.toDouble() / secondNumber.toDouble()
+                else -> 0.0
+            }
+
+            tvResult.text = result.toString()
+
+            firstNumber = result.toString()
+            secondNumber = ""
+            operator = ""
+        }
+    }
+}
